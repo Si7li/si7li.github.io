@@ -20,7 +20,7 @@
        otherwise a visitor can get the new page with the old script for up to 10 minutes after a push -->
   <!-- The IBM VGA font for the boot screen, fetched early so the BIOS text never shows in another font first -->
   <link rel="preload" href="fonts/Web437_IBM_VGA_9x16.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2026-10-24a">
+  <link rel="stylesheet" href="style.css?v=2026-11-29a">
   <script>
     // Apply a saved theme before the page draws. Dark is the default (see data-theme above).
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* storage blocked */ }
@@ -347,8 +347,8 @@
       <fieldset class="job">
         <legend>GyozaOS</legend>
         <p>A hobby operating system for x86-64, written from scratch in C and booted by Limine.</p>
-        <div class="progress" id="gyozaos-progress" role="progressbar" aria-label="GyozaOS progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="18"><span style="width: 18%"></span></div>
-        <p class="progress-caption"><span id="gyozaos-caption">2 of 11 milestones done - next up: IDT and exceptions</span> &middot; <a href="https://github.com/Si7li/GyozaOS" target="_blank" rel="noopener">code</a></p>
+        <div class="progress" id="gyozaos-progress" role="progressbar" aria-label="GyozaOS progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><span style="width: 45%"></span></div>
+        <p class="progress-caption"><span id="gyozaos-caption">5 of 11 milestones done - next up: Virtual memory and kernel heap</span> &middot; <a href="https://github.com/Si7li/GyozaOS" target="_blank" rel="noopener">code</a></p>
       </fieldset>
       <fieldset class="job">
         <legend>Computer Engineering Degree</legend>
@@ -716,9 +716,9 @@
 <!-- Suggestions for the explorer address bars, filled in by script.js -->
 <datalist id="explorer-paths"></datalist>
 
-<script src="paint.js?v=2026-10-24a"></script>
-<script src="minesweeper.js?v=2026-10-24a"></script>
-<script src="reader.js?v=2026-10-24a"></script>
-<script src="script.js?v=2026-10-24a"></script>
+<script src="paint.js?v=2026-11-29a"></script>
+<script src="minesweeper.js?v=2026-11-29a"></script>
+<script src="reader.js?v=2026-11-29a"></script>
+<script src="script.js?v=2026-11-29a"></script>
 </body>
 </html>

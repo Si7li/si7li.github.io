@@ -1,55 +1,55 @@
 {
-  "updated": "2026-10-19",
+  "updated": "2026-11-14",
   "repos": [
-    {
-      "name": "microProcesseur_fpga",
-      "url": "https://github.com/Si7li/microProcesseur_fpga",
-      "description": "",
-      "language": "VHDL",
-      "pushed": "2026-10-13"
-    },
-    {
-      "name": "MNIST-Neural-Network-On-FPGA",
-      "url": "https://github.com/Si7li/MNIST-Neural-Network-On-FPGA",
-      "description": "",
-      "language": "VHDL",
-      "pushed": "2026-10-13"
-    },
     {
       "name": "GyozaOS",
       "url": "https://github.com/Si7li/GyozaOS",
       "description": "",
       "language": "C",
-      "pushed": "2026-09-09"
+      "pushed": "2026-11-22"
     },
     {
-      "name": "stm32-rm",
-      "url": "https://github.com/Si7li/stm32-rm",
+      "name": "Can_Bus_Intrusion_Detection",
+      "url": "https://github.com/Si7li/Can_Bus_Intrusion_Detection",
       "description": "",
-      "language": "Python",
-      "pushed": "2026-08-31"
+      "language": "C",
+      "pushed": "2026-11-07"
     },
     {
-      "name": "aur-pkgbuild-check",
-      "url": "https://github.com/Si7li/aur-pkgbuild-check",
-      "description": "AUR PKGBUILD malware checker for Arch Linux",
+      "name": "dotfiles",
+      "url": "https://github.com/Si7li/dotfiles",
+      "description": "My Arch Linux + HyDE (Hyprland) dotfiles",
       "language": "Shell",
-      "pushed": "2026-06-14"
+      "pushed": "2026-11-05"
     },
     {
-      "name": "netlist-simulator",
-      "url": "https://github.com/Si7li/netlist-simulator",
+      "name": "CircuitVision",
+      "url": "https://github.com/Si7li/CircuitVision",
       "description": "",
       "language": "Python",
-      "pushed": "2026-01-27"
+      "pushed": "2026-11-02"
+    },
+    {
+      "name": "Ticketpilot",
+      "url": "https://github.com/Si7li/Ticketpilot",
+      "description": "",
+      "language": "Python",
+      "pushed": "2026-11-02"
+    },
+    {
+      "name": "SpiceFlow",
+      "url": "https://github.com/Si7li/SpiceFlow",
+      "description": "",
+      "language": "Jupyter Notebook",
+      "pushed": "2026-11-02"
     }
   ],
   "gyozaos": {
-    "done": 2,
+    "done": 5,
     "total": 11,
     "next": {
-      "title": "IDT and exceptions",
-      "state": "in progress"
+      "title": "Virtual memory and kernel heap",
+      "state": "next"
     }
   }
 }

@@ -53,10 +53,11 @@ def recent_repos(repos):
 def gyozaos_progress():
     """Read the milestone table in GyozaOS's README.
 
-    Rows look like "| 5–6 — Physical and virtual memory | done |"; a range counts as several milestones.
+    Rows look like "| 5. Physical memory manager | done |". Older rows used a dash after the number
+    ("| 5 - Title |", also en/em dashes) and ranges ("5-6"), which count as several milestones; both still work.
     """
     readme = get(f'https://api.github.com/repos/{USER}/GyozaOS/readme', accept='application/vnd.github.raw')
-    row = re.compile(r'^\|\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*[—–-]+\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$')
+    row = re.compile(r'^\|\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?\s*(?:\.|[-\u2013\u2014]+)\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$')
     done = total = 0
     next_up = None
     for line in readme.splitlines():

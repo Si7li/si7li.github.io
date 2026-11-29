@@ -1255,13 +1255,14 @@
   const getJson = url => fetch(url).then(res => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))));
   const getText = url => fetch(url).then(res => (res.ok ? res.text() : Promise.reject(new Error(`HTTP ${res.status}`))));
 
-  // Milestone table rows in the GyozaOS README look like "| 5–6 — Physical and virtual memory | done |"
+  // Milestone table rows in the GyozaOS README look like "| 5. Physical memory manager | done |".
+  // Older rows used a dash after the number ("| 5 - Title |", also en/em dashes) and ranges ("5-6"); both still work.
   function parseMilestones(readme) {
     let done = 0;
     let total = 0;
     let next = null;
     for (const line of readme.split('\n')) {
-      const m = line.match(/^\|\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*[—–-]+\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$/);
+      const m = line.match(/^\|\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?\s*(?:\.|[-\u2013\u2014]+)\s*(.+?)\s*\|\s*(.*?)\s*\|\s*$/);
       if (!m) continue;
       const count = Number(m[2] || m[1]) - Number(m[1]) + 1;
       const state = m[4].trim().toLowerCase();
@@ -1290,7 +1291,9 @@
 
   liveGitHubData()
     .catch(() => getJson('data/github.json'))
-    .then(data => {
+    .then(async data => {
+      // If the README couldn't be read or its table wasn't recognised, use the saved progress
+      if (!data.gyozaos) data.gyozaos = await getJson('data/github.json').then(d => d.gyozaos).catch(() => null);
       if (data.gyozaos) {
         const { done, total, next } = data.gyozaos;
         setProgress(document.getElementById('gyozaos-progress'), Math.round((done / total) * 100));
