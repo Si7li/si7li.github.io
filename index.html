@@ -138,6 +138,7 @@
       <button type="button" class="icon" data-open="spiceflow" data-status="SpiceFlow: plain English to SPICE netlist, schematic and simulation"><img src="icons/program.png" alt=""><span>SpiceFlow</span></button>
       <button type="button" class="icon" data-open="tinyml-can" data-status="TinyML intrusion detection on a car's CAN bus"><img src="icons/program.png" alt=""><span>TinyML CAN IDS</span></button>
       <button type="button" class="icon" data-open="fpga-mnist" data-status="Handwritten digit recognition on an FPGA, in VHDL"><img src="icons/program.png" alt=""><span>FPGA Digit Recognition</span></button>
+      <button type="button" class="icon" data-open="peerdrive" data-status="PeerDrive: peer-to-peer file sharing with distributed clocks, locks and elections"><img src="icons/program.png" alt=""><span>PeerDrive</span></button>
       <button type="button" class="icon" data-open="stm-docs" data-status="Turns ST documentation into structured JSON"><img src="icons/program.png" alt=""><span>STM Docs Toolkit</span></button>
       <button type="button" class="icon" data-open="griffith-voice" data-status="Real-time voice translation and dubbing"><img src="icons/program.png" alt=""><span>Griffith Voice</span></button>
       <button type="button" class="icon" data-open="microprocessor" data-status="A 16-bit CPU in VHDL on a Spartan-6"><img src="icons/program.png" alt=""><span>16-bit CPU</span></button>
@@ -151,7 +152,7 @@
       <a class="icon" href="https://github.com/Si7li/Chess-Predictor-CNN" target="_blank" rel="noopener" data-status="CNNs that predict the best chess move from a board position (FEN)"><img src="icons/program.png" alt=""><span>Chess Predictor CNN</span></a>
       <a class="icon" href="https://github.com/Si7li/BasketballAnalysis" target="_blank" rel="noopener" data-status="Basketball analysis AI model"><img src="icons/program.png" alt=""><span>Basketball Analysis</span></a>
     </div>
-    <div class="status-bar"><p>16 object(s)</p><p>Double-click an item to open it</p></div>
+    <div class="status-bar"><p>17 object(s)</p><p>Double-click an item to open it</p></div>
   </section>
 
   <!-- ============ PROJECT WINDOWS ============ -->
@@ -257,6 +258,27 @@
       </fieldset>
       <div class="button-row">
         <a class="button" href="https://github.com/Si7li/MNIST-Neural-Network-On-FPGA" target="_blank" rel="noopener">View code &amp; demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="peerdrive" data-title="PeerDrive" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>PeerDrive - Distributed File Sharing in Java</h2>
+      <p class="muted">November 2026 - December 2026 &middot; Distributed systems course project</p>
+      <p>Peer-to-peer file sharing and synchronization in pure Java, with no frameworks: only the JDK's threads and sockets.</p>
+      <ul>
+        <li>A thread-based simulator of N processes over a non-FIFO network that dates every event with Lamport and vector clocks, and finds the event pairs that show Lamport's limitation</li>
+        <li>Ricart-Agrawala mutual exclusion, checked for safety, liveness and 2(N-1) messages per entry in 100-run stress tests, then reused unchanged as per-file distributed locks over TCP</li>
+        <li>A hybrid client/server and P2P app: a tracker elected with the bully algorithm (kill it and the highest peer takes over), version vectors with subscriptions, parallel chunked downloads checked with SHA-256, and multicast discovery</li>
+        <li>105 unit, stress and integration tests, including full clusters of peers on localhost</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>Java</li><li>TCP sockets</li><li>Multicast</li><li>Concurrency</li><li>JUnit 5</li><li>Maven</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/PeerDrive" target="_blank" rel="noopener">View code</a>
       </div>
     </div>
   </section>
