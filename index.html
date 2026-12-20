@@ -139,9 +139,12 @@
       <button type="button" class="icon" data-open="tinyml-can" data-status="TinyML intrusion detection on a car's CAN bus"><img src="icons/program.png" alt=""><span>TinyML CAN IDS</span></button>
       <button type="button" class="icon" data-open="fpga-mnist" data-status="Handwritten digit recognition on an FPGA, in VHDL"><img src="icons/program.png" alt=""><span>FPGA Digit Recognition</span></button>
       <button type="button" class="icon" data-open="peerdrive" data-status="PeerDrive: peer-to-peer file sharing with distributed clocks, locks and elections"><img src="icons/program.png" alt=""><span>PeerDrive</span></button>
+      <button type="button" class="icon" data-open="stigot" data-status="Stigot: artwork for non-Steam games and a Steam theme manager"><img src="icons/program.png" alt=""><span>Stigot</span></button>
       <button type="button" class="icon" data-open="stm-docs" data-status="Turns ST documentation into structured JSON"><img src="icons/program.png" alt=""><span>STM Docs Toolkit</span></button>
       <button type="button" class="icon" data-open="griffith-voice" data-status="Real-time voice translation and dubbing"><img src="icons/program.png" alt=""><span>Griffith Voice</span></button>
       <button type="button" class="icon" data-open="microprocessor" data-status="A 16-bit CPU in VHDL on a Spartan-6"><img src="icons/program.png" alt=""><span>16-bit CPU</span></button>
+      <button type="button" class="icon" data-open="crt-tv-fpga" data-status="TV and VGA video processing on an FPGA, in VHDL"><img src="icons/program.png" alt=""><span>FPGA Video Processing</span></button>
+      <button type="button" class="icon" data-open="fpga-bus" data-status="A multi-master bus with a round-robin arbiter, in VHDL"><img src="icons/program.png" alt=""><span>Multi-Master Bus</span></button>
       <button type="button" class="icon" data-open="aur-check" data-status="Scans installed AUR packages for malware"><img src="icons/program.png" alt=""><span>AUR Checker</span></button>
       <!-- These icons are links: double-click opens the project on GitHub -->
       <a class="icon" href="https://github.com/Si7li/MandelbrotSet" target="_blank" rel="noopener" data-status="Mandelbrot set explorer in C, made in summer 2022"><img src="icons/program.png" alt=""><span>Mandelbrot Set</span></a>
@@ -152,7 +155,7 @@
       <a class="icon" href="https://github.com/Si7li/Chess-Predictor-CNN" target="_blank" rel="noopener" data-status="CNNs that predict the best chess move from a board position (FEN)"><img src="icons/program.png" alt=""><span>Chess Predictor CNN</span></a>
       <a class="icon" href="https://github.com/Si7li/BasketballAnalysis" target="_blank" rel="noopener" data-status="Basketball analysis AI model"><img src="icons/program.png" alt=""><span>Basketball Analysis</span></a>
     </div>
-    <div class="status-bar"><p>17 object(s)</p><p>Double-click an item to open it</p></div>
+    <div class="status-bar"><p>20 object(s)</p><p>Double-click an item to open it</p></div>
   </section>
 
   <!-- ============ PROJECT WINDOWS ============ -->
@@ -283,6 +286,28 @@
     </div>
   </section>
 
+  <section class="window" id="stigot" data-title="Stigot" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>Stigot - Artwork and Themes for Steam</h2>
+      <p class="muted">December 2026</p>
+      <p>A desktop app that gives non-Steam games their artwork and manages Steam themes, from a Steam-style panel that opens in the browser. Works on Linux, Windows and the Steam Deck.</p>
+      <ul>
+        <li>Adds games in bulk with their cover, banner, hero, logo and icon from the Steam store, and sets Proton on Linux; no account or API key needed</li>
+        <li>Edits Steam's shortcuts.vdf and config.vdf safely: a backup first, every existing entry kept byte for byte, and no Steam restart in the Steam Deck's Game Mode</li>
+        <li>Installs and switches Millennium and Decky themes in one click, in 5 languages (English, French, Arabic, Spanish, German)</li>
+        <li>Pure Python standard library; the local panel only listens on 127.0.0.1 and checks a per-session token. Released as a Windows installer, an AUR package and a Linux/Steam Deck zip</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>Python</li><li>JavaScript</li><li>HTML/CSS</li><li>systemd</li><li>Windows</li><li>Steam Deck</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/stigot" target="_blank" rel="noopener">View code</a>
+        <a class="button" href="https://github.com/Si7li/stigot/releases/latest" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </section>
+
   <section class="window" id="stm-docs" data-title="STM Documentation Toolkit" data-icon="icons/program-16.png" data-width="540" hidden>
     <div class="window-body">
       <h2>STM Documentation Toolkit</h2>
@@ -338,6 +363,46 @@
       </fieldset>
       <div class="button-row">
         <a class="button" href="https://github.com/Si7li/microProcesseur_fpga" target="_blank" rel="noopener">View code</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="crt-tv-fpga" data-title="FPGA Video Processing" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>TV and VGA Video Processing on an FPGA</h2>
+      <p class="muted">November 2026 - December 2026</p>
+      <p>Video signal processing blocks written in VHDL, verified in ModelSim and shown on a Digilent Nexys 3 board (Xilinx Spartan-6) driving a VGA screen.</p>
+      <ul>
+        <li>A digital line PLL (XOR phase detector, PI loop filter, numerically controlled oscillator), RGB to Y, R-Y, B-Y matrixing, black and white conversion, sync fault detection and color burst detection</li>
+        <li>Real-time edge detection: two line buffers for a 3x3 window, a 1-2-1 blur, then Sobel, with the threshold set from the buttons and shown on the 7-segment display</li>
+        <li>The board makes its own 640x480 VGA picture (a test pattern or a photo in block RAM); the design uses 27% of the XC6SLX16 and meets timing at 25 MHz</li>
+        <li>A self-checking testbench for every block and one for the whole board</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>VHDL</li><li>ModelSim</li><li>Xilinx ISE</li><li>Spartan-6 FPGA</li><li>Python</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/CRT_TV_FPGA" target="_blank" rel="noopener">View code &amp; demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="fpga-bus" data-title="Multi-Master Bus" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>Multi-Master Communication Bus in VHDL</h2>
+      <p class="muted">December 2026</p>
+      <p>A shared on-chip bus with two masters, a round-robin arbiter, an address decoder and three slaves: two RAMs and a GPIO peripheral.</p>
+      <ul>
+        <li>Master state machines, a fair round-robin arbiter, slaves with 0, 1 and 2 wait states, and an error slave for unmapped addresses</li>
+        <li>Self-checking ModelSim testbench: both masters competing for the bus, a "HELLO" message passed from one master to the other through RAM, slow GPIO accesses and bus errors</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>VHDL</li><li>ModelSim</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/FPGA_Bus" target="_blank" rel="noopener">View code</a>
       </div>
     </div>
   </section>
