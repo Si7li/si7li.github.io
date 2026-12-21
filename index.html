@@ -140,6 +140,8 @@
       <button type="button" class="icon" data-open="fpga-mnist" data-status="Handwritten digit recognition on an FPGA, in VHDL"><img src="icons/program.png" alt=""><span>FPGA Digit Recognition</span></button>
       <button type="button" class="icon" data-open="peerdrive" data-status="PeerDrive: peer-to-peer file sharing with distributed clocks, locks and elections"><img src="icons/program.png" alt=""><span>PeerDrive</span></button>
       <button type="button" class="icon" data-open="stigot" data-status="Stigot: artwork for non-Steam games and a Steam theme manager"><img src="icons/program.png" alt=""><span>Stigot</span></button>
+      <button type="button" class="icon" data-open="vibralora" data-status="VibraLoRa: predictive maintenance of pumps over LoRaWAN"><img src="icons/program.png" alt=""><span>VibraLoRa</span></button>
+      <button type="button" class="icon" data-open="vision-node" data-status="Vision Node: an edge-AI inspection camera board in KiCad"><img src="icons/program.png" alt=""><span>Vision Node</span></button>
       <button type="button" class="icon" data-open="stm-docs" data-status="Turns ST documentation into structured JSON"><img src="icons/program.png" alt=""><span>STM Docs Toolkit</span></button>
       <button type="button" class="icon" data-open="griffith-voice" data-status="Real-time voice translation and dubbing"><img src="icons/program.png" alt=""><span>Griffith Voice</span></button>
       <button type="button" class="icon" data-open="microprocessor" data-status="A 16-bit CPU in VHDL on a Spartan-6"><img src="icons/program.png" alt=""><span>16-bit CPU</span></button>
@@ -155,7 +157,7 @@
       <a class="icon" href="https://github.com/Si7li/Chess-Predictor-CNN" target="_blank" rel="noopener" data-status="CNNs that predict the best chess move from a board position (FEN)"><img src="icons/program.png" alt=""><span>Chess Predictor CNN</span></a>
       <a class="icon" href="https://github.com/Si7li/BasketballAnalysis" target="_blank" rel="noopener" data-status="Basketball analysis AI model"><img src="icons/program.png" alt=""><span>Basketball Analysis</span></a>
     </div>
-    <div class="status-bar"><p>20 object(s)</p><p>Double-click an item to open it</p></div>
+    <div class="status-bar"><p>22 object(s)</p><p>Double-click an item to open it</p></div>
   </section>
 
   <!-- ============ PROJECT WINDOWS ============ -->
@@ -304,6 +306,48 @@
       <div class="button-row">
         <a class="button" href="https://github.com/Si7li/stigot" target="_blank" rel="noopener">View code</a>
         <a class="button" href="https://github.com/Si7li/stigot/releases/latest" target="_blank" rel="noopener">Download</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="vibralora" data-title="VibraLoRa" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>VibraLoRa - Predictive Maintenance over LoRaWAN</h2>
+      <p class="muted">December 2026</p>
+      <p>Watches the bearings of remote water pump motors and names the failing part before it breaks. The sensors, gateway and radio are simulated with real vibration data from the CWRU bearing dataset; the network server, broker, database and dashboard are real software running in Docker.</p>
+      <ul>
+        <li>An adaptive loop: in normal mode the sensor sends a 19-byte summary (RMS, peak, crest factor, kurtosis); when the rule engine suspects a fault, a downlink switches it to diagnostic mode and it sends a raw signal block in 41 fragments</li>
+        <li>Envelope analysis (Hilbert transform and FFT) finds the outer race, inner race or ball fault frequencies, and still gets it right with 4 of the 41 fragments lost</li>
+        <li>LoRaWAN 1.0.3 written from scratch on the sensor side (OTAA join, AES-128 payload encryption, AES-CMAC integrity, frame counters) and checked against a real ChirpStack v4 server, which rejects replayed frames, forged frames and joins with a wrong key</li>
+        <li>Mosquitto with TLS and per-account ACLs, InfluxDB and a Grafana dashboard with the fault frequencies marked on the envelope spectrum; 55 pytest tests plus a full end-to-end simulation with 28 checks</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>Python</li><li>NumPy/SciPy</li><li>LoRaWAN</li><li>ChirpStack</li><li>MQTT</li><li>InfluxDB</li><li>Grafana</li><li>Docker</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/VibraLoRa" target="_blank" rel="noopener">View code</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="vision-node" data-title="Vision Node" data-icon="icons/program-16.png" data-width="540" hidden>
+    <div class="window-body">
+      <h2>Vision Node - Edge-AI Inspection Camera Board</h2>
+      <p class="muted">November 2026 - December 2026</p>
+      <p>The main board of an inspection camera for production lines, designed in KiCad: 24 V input, a Luckfox Core1106 module (Rockchip RV1106 with a built-in NPU), a MIPI camera, 850 nm IR lighting, Ethernet, USB-C and microSD. A design project: every requirement is checked by calculation, simulation or design rule checks, and nothing has been manufactured yet.</p>
+      <ul>
+        <li>Two-stage surge protection and an ideal-diode reverse-polarity stage, kept under the part ratings for an IEC 61000-6-2 surge; a 5 V buck with 95% current margin</li>
+        <li>A supercapacitor hold-up (2 x 50 F) that keeps Linux running for 18.2 s in the worst case after the 24 V drops, so it can shut down cleanly</li>
+        <li>11-sheet hierarchical schematic and a 4-layer, 80 x 100 mm board, fully routed with 0 ERC errors and 0 DRC violations; 152 parts, each with its role documented</li>
+        <li>100 &Omega; MIPI and Ethernet pairs and 90 &Omega; USB pairs sized with my own 2-D field solver; schematic, placement and routing generated by Python scripts, including a maze router with rip-up</li>
+      </ul>
+      <fieldset>
+        <legend>Built with</legend>
+        <ul class="tags"><li>KiCad</li><li>PCB design</li><li>Power electronics</li><li>High-speed layout</li><li>Python</li></ul>
+      </fieldset>
+      <div class="button-row">
+        <a class="button" href="https://github.com/Si7li/VisionNode" target="_blank" rel="noopener">View code &amp; renders</a>
       </div>
     </div>
   </section>
