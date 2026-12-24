@@ -3,7 +3,7 @@
    :root holds the classic light theme, [data-theme="dark"] below overrides it. */
 :root {
   --desktop: #008080;
-  --wallpaper: url("images/wallpaper.jpg"); /* set to none for a plain desktop color */
+  --wallpaper: url("wallpapers/tokyo-shop.jpg"); /* the default; set to none for a plain desktop color */
   --desktop-text: #fff;
   --text: #000;
   --field: #fff;
@@ -414,6 +414,48 @@ legend { padding: 0 3px; font-weight: bold; }
 .tab-panel { padding: 12px; box-shadow: var(--raised); }
 .tab-panel ul { margin-bottom: 4px; }
 
+/* Display Properties > Background: a little monitor showing the chosen wallpaper, and the list under it */
+.wallpaper-monitor {
+  position: relative;
+  width: 188px;
+  margin: 0 auto 26px;
+  padding: 10px 10px 16px;
+  background: var(--face);
+  box-shadow: var(--button);
+}
+.wallpaper-monitor::after { /* the stand */
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 90px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: var(--face);
+  box-shadow: var(--button);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+.wallpaper-preview {
+  aspect-ratio: 16 / 9;
+  background: var(--desktop) center / cover no-repeat;
+  box-shadow: var(--sunken);
+}
+.wallpaper-list {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 2px;
+  border: 0;
+  background: var(--field);
+  box-shadow: var(--sunken);
+  color: var(--field-text);
+  font: 12px var(--ui-font);
+  outline: none;
+}
+.wallpaper-list option { padding: 1px 3px; }
+.wallpaper-list option:checked { background: var(--navy) linear-gradient(var(--navy), var(--navy)); color: #fff; }
+.wallpaper-list:focus option:checked { outline: 1px dotted #fff; outline-offset: -1px; }
+
 /* ===== Specific windows ===== */
 .welcome-heading { margin: 0 0 12px; font-size: 22px; font-weight: normal; font-family: Georgia, "Times New Roman", serif; }
 .welcome-columns { display: flex; gap: 10px; }
@@ -811,7 +853,7 @@ body.dimmed #shutdown-dialog { z-index: 9001 !important; }
   .task span { display: none; }
 }
 
-/* ===== CRT monitor (crt.js; Display Properties or the monitor in the tray) ===== */
+/* ===== CRT monitor: always on (class="crt" on <html> in index.html) ===== */
 /* The glass, drawn over everything: rounded corners, slightly darker edges, a faint reflection, scanlines.
    Kept light on purpose: a hint of an old monitor, with the page still clear. Static, so it costs nothing */
 html.crt { background: #000; }

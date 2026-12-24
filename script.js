@@ -1149,29 +1149,68 @@
     closeStartMenu();
   }));
 
-  // ---------- CRT monitor (crt.js) ----------
-  // The monitor in the tray and the box in Display Properties both switch it; crt.js remembers it.
-
-  const crtToggle = document.getElementById('crt-toggle');
-  function showCrt(on) {
-    crtToggle.setAttribute('aria-pressed', String(on));
-    crtToggle.title = on ? 'CRT monitor: on' : 'CRT monitor: off';
-  }
-  showCrt(window.crt.on);
-  crtToggle.addEventListener('click', () => window.crt.set(!window.crt.on));
-  document.addEventListener('crtchange', e => showCrt(e.detail));
-
   // ---------- Display Properties (Control Panel > Display) ----------
 
+  // Background tab: the wallpapers, in wallpapers/ (thumbnails in wallpapers/thumbs/). The script in
+  // <head> puts the saved one on the page before it draws, so an id here must match its file name.
+  const WALLPAPERS = [
+    ['none', '(None)'],
+    ['windows-98', 'Windows 98'],
+    ['windows-98-night', 'Windows 98 (night)'],
+    ['angel', 'Angel'],
+    ['be-productive', 'Be Productive'],
+    ['birdseye', 'Birdseye'],
+    ['chemical', 'Chemical'],
+    ['circles', 'Circles'],
+    ['creep', 'Creep'],
+    ['dice', 'Dice'],
+    ['here', 'Here'],
+    ['keyboard', 'Keyboard'],
+    ['mountain', 'Mountain'],
+    ['night', 'Night'],
+    ['night-train', 'Night Train'],
+    ['pacman', 'Pacman'],
+    ['patterns', 'Patterns'],
+    ['pixel', 'Pixel'],
+    ['retro', 'Retro'],
+    ['tokyo-shop', 'Tokyo Shop'],
+  ];
+  const DEFAULT_WALLPAPER = 'tokyo-shop'; // also in style.css (--wallpaper) and the script in <head>
+  const wallpaperImage = id => id === 'windows-98' ? 'images/wallpaper.jpg' : `wallpapers/${id}.jpg`;
+  const wallpaperList = document.getElementById('display-wallpaper');
+  const wallpaperPreview = document.getElementById('wallpaper-preview');
+  wallpaperList.append(...WALLPAPERS.map(([id, name]) => new Option(name, id)));
+  const savedWallpaper = () => {
+    const id = store.get('wallpaper');
+    return WALLPAPERS.some(([known]) => known === id) ? id : DEFAULT_WALLPAPER;
+  };
+  // A saved wallpaper that has since been removed from the list: back to the default
+  if (store.get('wallpaper') && savedWallpaper() !== store.get('wallpaper')) {
+    document.documentElement.style.removeProperty('--wallpaper');
+    store.set('wallpaper', DEFAULT_WALLPAPER);
+  }
+  function previewWallpaper() {
+    const id = wallpaperList.value;
+    wallpaperPreview.style.backgroundImage = id === 'none' ? 'none' : `url("wallpapers/thumbs/${id}.jpg")`;
+  }
+  wallpaperList.addEventListener('change', previewWallpaper);
+  function applyWallpaper() {
+    const id = wallpaperList.value;
+    const root = document.documentElement.style;
+    if (id === DEFAULT_WALLPAPER) root.removeProperty('--wallpaper');
+    else root.setProperty('--wallpaper', id === 'none' ? 'none' : `url("${wallpaperImage(id)}")`);
+    store.set('wallpaper', id);
+  }
+
   const schemeInputs = [...document.querySelectorAll('input[name="display-scheme"]')];
-  const crtInput = document.getElementById('display-crt');
   onOpen.display = () => {
     schemeInputs.forEach(input => { input.checked = input.value === document.documentElement.dataset.theme; });
-    crtInput.checked = window.crt.on;
+    wallpaperList.value = savedWallpaper();
+    previewWallpaper();
   };
 
   function applyScheme() {
-    if (crtInput.checked !== window.crt.on) window.crt.set(crtInput.checked);
+    if (wallpaperList.value !== savedWallpaper()) applyWallpaper();
     const chosen = schemeInputs.find(input => input.checked)?.value;
     if (!chosen) return;
     applyTheme(chosen);
