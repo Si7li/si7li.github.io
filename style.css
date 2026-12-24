@@ -810,3 +810,21 @@ body.dimmed #shutdown-dialog { z-index: 9001 !important; }
   .task { flex-basis: 44px; }
   .task span { display: none; }
 }
+
+/* ===== CRT monitor (crt.js; Display Properties or the monitor in the tray) ===== */
+/* The glass, drawn over everything: rounded corners, slightly darker edges, a faint reflection, scanlines.
+   Kept light on purpose: a hint of an old monitor, with the page still clear. Static, so it costs nothing */
+html.crt { background: #000; }
+html.crt::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  border-radius: 14px / 12px;
+  box-shadow: 0 0 0 40px #000, inset 0 0 50px rgba(0, 0, 0, 0.22), inset 0 0 8px rgba(0, 0, 0, 0.4);
+  background:
+    radial-gradient(ellipse 55% 40% at 26% 14%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse at center, transparent 70%, rgba(0, 0, 0, 0.14) 100%),
+    repeating-linear-gradient(rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 3px);
+}

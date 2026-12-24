@@ -20,10 +20,12 @@
        otherwise a visitor can get the new page with the old script for up to 10 minutes after a push -->
   <!-- The IBM VGA font for the boot screen, fetched early so the BIOS text never shows in another font first -->
   <link rel="preload" href="fonts/Web437_IBM_VGA_9x16.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2026-11-29a">
+  <link rel="stylesheet" href="style.css?v=2026-12-24h">
   <script>
     // Apply a saved theme before the page draws. Dark is the default (see data-theme above).
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch { /* storage blocked */ }
+    // The light CRT monitor look: on each time the browser opens, unless turned off during this visit (see crt.js)
+    try { if (sessionStorage.getItem('crt') !== '0') document.documentElement.classList.add('crt'); } catch { document.documentElement.classList.add('crt'); }
     // Show the BIOS boot screen (see "Boot screen" in script.js) once per visit, but not for direct links
     // like #resume or for people who prefer reduced motion. Deciding here avoids a flash of the desktop.
     try {
@@ -715,6 +717,10 @@
           <label class="radio"><input type="radio" name="display-scheme" value="light"> Windows Standard</label>
           <label class="radio"><input type="radio" name="display-scheme" value="dark"> Dark</label>
         </fieldset>
+        <fieldset>
+          <legend>Monitor</legend>
+          <label class="checkbox"><input type="checkbox" id="display-crt"> Old CRT monitor (scanlines, glass)</label>
+        </fieldset>
       </div>
       <div class="button-row right">
         <button type="button" class="button" id="display-ok">OK</button>
@@ -819,6 +825,7 @@
   <div class="task-list" id="task-list"></div>
   <div class="tray">
     <button type="button" class="tray-button" id="sound-toggle" aria-pressed="true" aria-label="Sound" title="Volume: on"><img src="icons/volume-16.png" alt=""></button>
+    <button type="button" class="tray-button" id="crt-toggle" aria-pressed="true" aria-label="CRT monitor" title="CRT monitor: on"><img src="icons/display-16.png" alt=""></button>
     <button type="button" class="tray-button" id="theme-toggle" data-action="theme" aria-pressed="true" aria-label="Dark mode" title="Dark mode"><img src="icons/moon-16.png" alt=""></button>
     <span id="clock"></span>
   </div>
@@ -847,9 +854,10 @@
 <!-- Suggestions for the explorer address bars, filled in by script.js -->
 <datalist id="explorer-paths"></datalist>
 
-<script src="paint.js?v=2026-11-29a"></script>
-<script src="minesweeper.js?v=2026-11-29a"></script>
-<script src="reader.js?v=2026-11-29a"></script>
-<script src="script.js?v=2026-11-29a"></script>
+<script src="paint.js?v=2026-12-24h"></script>
+<script src="minesweeper.js?v=2026-12-24h"></script>
+<script src="reader.js?v=2026-12-24h"></script>
+<script src="crt.js?v=2026-12-24h"></script>
+<script src="script.js?v=2026-12-24h"></script>
 </body>
 </html>

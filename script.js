@@ -1149,12 +1149,29 @@
     closeStartMenu();
   }));
 
+  // ---------- CRT monitor (crt.js) ----------
+  // The monitor in the tray and the box in Display Properties both switch it; crt.js remembers it.
+
+  const crtToggle = document.getElementById('crt-toggle');
+  function showCrt(on) {
+    crtToggle.setAttribute('aria-pressed', String(on));
+    crtToggle.title = on ? 'CRT monitor: on' : 'CRT monitor: off';
+  }
+  showCrt(window.crt.on);
+  crtToggle.addEventListener('click', () => window.crt.set(!window.crt.on));
+  document.addEventListener('crtchange', e => showCrt(e.detail));
+
   // ---------- Display Properties (Control Panel > Display) ----------
 
   const schemeInputs = [...document.querySelectorAll('input[name="display-scheme"]')];
-  onOpen.display = () => schemeInputs.forEach(input => { input.checked = input.value === document.documentElement.dataset.theme; });
+  const crtInput = document.getElementById('display-crt');
+  onOpen.display = () => {
+    schemeInputs.forEach(input => { input.checked = input.value === document.documentElement.dataset.theme; });
+    crtInput.checked = window.crt.on;
+  };
 
   function applyScheme() {
+    if (crtInput.checked !== window.crt.on) window.crt.set(crtInput.checked);
     const chosen = schemeInputs.find(input => input.checked)?.value;
     if (!chosen) return;
     applyTheme(chosen);
