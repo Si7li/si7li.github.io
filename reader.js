@@ -30,7 +30,7 @@ window.Reader98 = (() => {
   function setup(win, api) {
     const el = win.el;
     const src = el.dataset.src;
-    const fileName = src.split('/').pop();
+    const fileName = src.split('/').pop().split('?')[0]; // without the ?v= cache-buster
     const view = el.querySelector('.reader-view');
     const pagesBox = el.querySelector('.reader-pages');
     const [statusLeft, statusRight] = el.querySelector('.status-bar').children;
